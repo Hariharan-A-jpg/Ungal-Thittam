@@ -1,0 +1,19 @@
+{
+  "test_user_999": {
+    "uid": "test_user_999",
+    "name": "Test User",
+    "phone": "+919876543210",
+    "email": "",
+    "age": 30,
+    "gender": "male",
+    "district": "Chennai",
+    "state": "Tamil Nadu",
+    "occupation": "Self Employed",
+    "caste_category": "BC",
+    "annual_income": 200000,
+    "is_profile_complete": true,
+    "saved_schemes": [
+      "edu_001"
+    ]
+  }
+}

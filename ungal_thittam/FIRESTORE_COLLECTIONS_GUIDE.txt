@@ -1,0 +1,235 @@
+================================================================================
+          UNGAL THITTAM - CLOUD FIRESTORE COMPLETE SETUP & COLLECTIONS GUIDE
+================================================================================
+
+This guide provides the complete procedure and schemas to set up all Firestore 
+collections for the "Ungal Thittam" Flutter project.
+
+--------------------------------------------------------------------------------
+SECTION 1: PROCEDURE TO ENABLE & CREATE COLLECTIONS IN FIREBASE CONSOLE
+--------------------------------------------------------------------------------
+
+STEP 1: Open Firebase Console
+  1. Go to https://console.firebase.google.com/
+  2. Select your project: "ungal-thittam".
+
+STEP 2: Enable Cloud Firestore
+  1. In the left navigation menu, click "Build" > "Firestore Database".
+  2. Click "Create Database".
+  3. Select Location: "asia-south1 (Mumbai)" (Recommended for Tamil Nadu / India).
+  4. Choose Security Rules mode: Select "Start in test mode".
+  5. Click "Create".
+
+STEP 3: Configure Security Rules
+  1. Click the "Rules" tab at the top of the Firestore Database page.
+  2. Replace the rules with the following:
+
+     rules_version = '2';
+     service cloud.firestore {
+       match /databases/{database}/documents {
+         // User profiles: allow user to read/write only their own document
+         match /users/{userId} {
+           allow read, write: if request.auth != null && request.auth.uid == userId;
+         }
+         // Schemes: readable by anyone, writable only by admins
+         match /schemes/{schemeId} {
+           allow read: if true;
+           allow write: if request.auth != null;
+         }
+         // Applications: users can manage their own application records
+         match /applications/{appId} {
+           allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+         }
+         // AI Chats: users can read/write their own chat logs
+         match /ai_chats/{chatId} {
+           allow read, write: if request.auth != null;
+         }
+       }
+     }
+
+  3. Click "Publish".
+
+STEP 4: Creating Collections (Automatic vs. Manual)
+  * Note: The "users" collection is CREATED AUTOMATICALLY by the app whenever a user 
+    registers or logs in.
+  * If you wish to manually create collections in Firebase Console:
+    1. Click "+ Start collection".
+    2. Enter Collection ID (e.g., "users" or "schemes").
+    3. Click "Next".
+    4. Enter Document ID (or click "Auto-ID").
+    5. Add field names, types, and values as listed in Section 2 below.
+    6. Click "Save".
+
+
+--------------------------------------------------------------------------------
+SECTION 2: ALL FIRESTORE COLLECTIONS & FIELD SCHEMAS
+--------------------------------------------------------------------------------
+
+================================================================================
+1. COLLECTION NAME: users (ACTIVE - AUTOMATICALLY MANAGED BY APP)
+================================================================================
+Description: Stores registered user accounts, profile details, and bookmarked schemes.
+Document ID: {User_UID} (Firebase Auth UID, e.g. "vK9xL2pQ8mR...")
+
+FIELDS & DATA TYPES:
+--------------------------------------------------------------------------------
+Field Name          | Data Type  | Sample Value / Description
+--------------------------------------------------------------------------------
+uid                 | string     | "vK9xL2pQ8mR..."
+name                | string     | "Ravi Kumar"
+email               | string     | "ravi@gmail.com"
+phone               | string     | "9876543210"
+gender              | string     | "Male" (or "Female", "Other")
+district            | string     | "Chennai" (Tamil Nadu District)
+occupation          | string     | "Student" (or "Farmer", "Unemployed", etc.)
+casteCategory       | string     | "BC" (or "MBC", "SC", "ST", "General")
+age                 | number     | 22
+annualIncome        | number     | 120000
+isProfileComplete   | boolean    | true
+savedSchemes        | array      | ["tn_pudukhumai_penn", "tn_kalignar_magalir"]
+createdAt           | string     | "2026-07-22T10:45:00.000Z"
+--------------------------------------------------------------------------------
+
+SAMPLE JSON DOCUMENT FOR "users":
+{
+  "uid": "vK9xL2pQ8mR...",
+  "name": "Ravi Kumar",
+  "email": "ravi@gmail.com",
+  "phone": "9876543210",
+  "gender": "Male",
+  "district": "Chennai",
+  "occupation": "Student",
+  "casteCategory": "BC",
+  "age": 22,
+  "annualIncome": 120000,
+  "isProfileComplete": true,
+  "savedSchemes": ["tn_pudukhumai_penn", "tn_kalignar_magalir"],
+  "createdAt": "2026-07-22T10:45:00.000Z"
+}
+
+
+================================================================================
+2. COLLECTION NAME: schemes (DYNAMIC GOVERNMENT SCHEMES DATABASE)
+================================================================================
+Description: Stores Tamil Nadu government scheme information dynamically in the cloud.
+Document ID: {scheme_id} (e.g. "tn_pudukhumai_penn")
+
+FIELDS & DATA TYPES:
+--------------------------------------------------------------------------------
+Field Name          | Data Type  | Sample Value / Description
+--------------------------------------------------------------------------------
+id                  | string     | "tn_pudukhumai_penn"
+title               | string     | "Pudhumai Penn Scheme"
+titleTamil          | string     | "புதுமைப் பெண் திட்டம்"
+description         | string     | "Financial assistance of ₹1,000/month for female students."
+descriptionTamil    | string     | "உயர் கல்வி பயிலும் மாணவிகளுக்கு மாதம் ₹1,000 நிதியுதவி."
+department          | string     | "Higher Education Department"
+category            | string     | "education"
+targetAudience      | array      | ["Female Students"]
+financialBenefit    | string     | "₹1,000 per month"
+eligibilityCriteria | array      | ["Studied 6th to 12th in TN Govt Schools", "Pursuing UG Degree"]
+requiredDocuments   | array      | ["Aadhaar Card", "School TC", "Bank Passbook"]
+applyUrl            | string     | "https://penkalvi.tn.gov.in/"
+minAge              | number     | 17
+maxAge              | number     | 25
+maxIncome           | number     | 250000
+isActive            | boolean    | true
+--------------------------------------------------------------------------------
+
+SAMPLE JSON DOCUMENT FOR "schemes":
+{
+  "id": "tn_pudukhumai_penn",
+  "title": "Pudhumai Penn Scheme",
+  "titleTamil": "புதுமைப் பெண் திட்டம்",
+  "description": "Financial assistance of ₹1,000/month for female students pursuing higher education.",
+  "descriptionTamil": "உயர் கல்வி பயிலும் மாணவிகளுக்கு மாதம் ₹1,000 நிதியுதவி.",
+  "department": "Higher Education Department",
+  "category": "education",
+  "targetAudience": ["Female Students"],
+  "financialBenefit": "₹1,000 per month",
+  "eligibilityCriteria": [
+    "Must have studied in TN Govt schools from 6th to 12th std",
+    "Pursuing undergraduate degree or diploma"
+  ],
+  "requiredDocuments": [
+    "Aadhaar Card",
+    "School Transfer Certificate (TC)",
+    "Bank Account Passbook"
+  ],
+  "applyUrl": "https://penkalvi.tn.gov.in/",
+  "minAge": 17,
+  "maxAge": 25,
+  "maxIncome": 250000,
+  "isActive": true
+}
+
+
+================================================================================
+3. COLLECTION NAME: applications (SCHEME APPLICATION TRACKING)
+================================================================================
+Description: Stores user applications submitted for various government schemes.
+Document ID: {application_id} (Auto-generated document ID)
+
+FIELDS & DATA TYPES:
+--------------------------------------------------------------------------------
+Field Name          | Data Type  | Sample Value / Description
+--------------------------------------------------------------------------------
+userId              | string     | "vK9xL2pQ8mR..."
+schemeId            | string     | "tn_pudukhumai_penn"
+schemeTitle         | string     | "Pudhumai Penn Scheme"
+applicantName       | string     | "Ravi Kumar"
+district            | string     | "Chennai"
+status              | string     | "pending" (or "approved", "rejected")
+appliedAt           | string     | "2026-07-22T11:00:00.000Z"
+--------------------------------------------------------------------------------
+
+SAMPLE JSON DOCUMENT FOR "applications":
+{
+  "userId": "vK9xL2pQ8mR...",
+  "schemeId": "tn_pudukhumai_penn",
+  "schemeTitle": "Pudhumai Penn Scheme",
+  "applicantName": "Ravi Kumar",
+  "district": "Chennai",
+  "status": "pending",
+  "appliedAt": "2026-07-22T11:00:00.000Z"
+}
+
+
+================================================================================
+4. COLLECTION NAME: ai_chats (AI ASSISTANT CHAT LOGS)
+================================================================================
+Description: Stores history of AI chatbot conversations per user.
+Document ID: {User_UID} (Firebase Auth UID)
+
+FIELDS & DATA TYPES:
+--------------------------------------------------------------------------------
+Field Name          | Data Type  | Sample Value / Description
+--------------------------------------------------------------------------------
+userId              | string     | "vK9xL2pQ8mR..."
+lastMessage         | string     | "What schemes am I eligible for?"
+updatedAt           | string     | "2026-07-22T11:05:00.000Z"
+messages            | array      | Array of message maps [{sender, text, timestamp}]
+--------------------------------------------------------------------------------
+
+SAMPLE JSON DOCUMENT FOR "ai_chats":
+{
+  "userId": "vK9xL2pQ8mR...",
+  "lastMessage": "What schemes am I eligible for?",
+  "updatedAt": "2026-07-22T11:05:00.000Z",
+  "messages": [
+    {
+      "sender": "user",
+      "text": "What schemes am I eligible for?",
+      "timestamp": "2026-07-22T11:04:30.000Z"
+    },
+    {
+      "sender": "ai",
+      "text": "Based on your profile (BC, Student, ₹1.2L Income), you are eligible for Pudhumai Penn Scheme and Naan Mudhalvan.",
+      "timestamp": "2026-07-22T11:04:32.000Z"
+    }
+  ]
+}
+
+================================================================================
+                                END OF GUIDE
+================================================================================

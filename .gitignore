@@ -1,0 +1,39 @@
+# IDE & Workspace
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.agents/
+.qodo/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Flutter / Dart / Node
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/coverage/
+node_modules/
+
+# Android / iOS build artifacts
+android/app/debug/
+android/app/profile/
+android/app/release/
+**/ios/Flutter/.last_build_id

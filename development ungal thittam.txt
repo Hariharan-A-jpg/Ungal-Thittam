@@ -1,0 +1,28 @@
+1. 🎙️ Voice Assistant (Tamil Speech-to-Text & Text-to-Speech)
+Why: Many rural citizens or elderly users in Tamil Nadu may find it difficult to type in Tamil.
+How it works: Users tap a microphone icon and speak naturally (e.g., "எனக்கு 50 வயதாகிறது, நான் என்ன திட்டம் பெறலாம்?"). The AI listens, processes the query, and speaks back the answer in a natural Tamil voice using Flutter TTS.
+2. 📸 AI Document Scanner & Auto Profile Filler (OCR)
+Why: Manual data entry (entering income, caste certificate numbers, age) can lead to errors.
+How it works: Users take a photo of their Ration Card, Aadhaar Card, or Income Certificate. Optical Character Recognition (OCR) automatically extracts their name, age, district, and income, pre-filling their profile instantly.
+3. 📍 Nearest e-Sevai Center & Government Office Locator
+Why: After finding an eligible scheme, citizens need to know where to physically apply.
+How it works: Uses GPS to display nearby e-Sevai (இ-சேவை) centers, Taluk offices, and Collectorates on Google Maps with turn-by-turn navigation and contact numbers.
+4. 🔔 Push Notifications for New Schemes & Deadlines
+Why: Citizens often miss out on new government announcements or deadline cutoffs.
+How it works: Integrate Firebase Cloud Messaging (FCM) to send push alerts whenever the TN Government launches a new welfare scheme (e.g., post-Budget announcements) or when an application deadline is near.
+5. 📑 Application Tracking & Eligibility Checklist
+Why: Users need assistance keeping track of their application status.
+How it works:
+Generates a PDF Downloadable Checklist of required documents for a scheme.
+Allows users to enter their Application Reference Number and track status (Submitted ➔ VAO Verified ➔ Approved ➔ Amount Disbursed).
+6. 📲 One-Tap WhatsApp Scheme Sharing
+Why: WhatsApp is the primary communication channel across Tamil Nadu.
+How it works: A "Share on WhatsApp" button on every scheme page that formats a neat Tamil message with scheme benefits, eligibility, and official links to share with family and friends.
+7. 📊 Government & NGO Admin Analytics Dashboard
+Why: Provides valuable insight into which districts need which schemes most.
+How it works: An admin dashboard showing analytics on the most searched schemes per district (e.g., high demand for agricultural subsidies in Thanjavur vs student scholarships in Chennai).
+💡 Suggested Next Priority
+If you'd like to build the next feature, I recommend starting with:
+
+Tamil Voice Search (Voice Assistant) — Extremely popular for accessibility.
+e-Sevai Center Locator Map — Highly useful for step-by-step citizen guidance.

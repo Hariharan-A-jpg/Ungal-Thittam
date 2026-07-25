@@ -1,0 +1,38 @@
+type User @table {
+  fullName: String!
+  dateOfBirth: Date!
+  incomeBracket: String!
+  occupation: String!
+  location: String!
+  contactNumber: String
+  educationLevel: String
+  gender: String
+}
+
+type Scheme @table {
+  title: String!
+  description: String!
+  eligibilityCriteriaJson: String!
+  applicationDeadline: Timestamp!
+  websiteUrl: String
+  benefitAmount: Float
+  category: String
+}
+
+type EligibilityProfile @table {
+  user: User!
+  dataPointsJson: String!
+}
+
+type Recommendation @table {
+  user: User!
+  scheme: Scheme!
+  matchScore: Float!
+  reasoning: String!
+}
+
+type UserBookmark @table {
+  user: User!
+  scheme: Scheme!
+  status: String!
+}

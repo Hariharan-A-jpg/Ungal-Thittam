@@ -1,0 +1,102 @@
+mutation CreateSeedData @transaction {
+  user_insertMany(data: [
+    {
+      fullName: "Alice Smith",
+      dateOfBirth: "1990-01-01",
+      incomeBracket: "High",
+      occupation: "Engineer",
+      location: "San Francisco"
+    },
+    {
+      fullName: "Bob Jones",
+      dateOfBirth: "1985-05-15",
+      incomeBracket: "Medium",
+      occupation: "Teacher",
+      location: "Austin"
+    },
+    {
+      fullName: "Charlie Brown",
+      dateOfBirth: "1995-10-20",
+      incomeBracket: "Low",
+      occupation: "Student",
+      location: "New York"
+    }
+  ])
+  scheme_insertMany(data: [
+    {
+      title: "Tech Scholarship",
+      description: "Support for STEM students",
+      eligibilityCriteriaJson: "{\"gpa\": 3.5}",
+      applicationDeadline: "2025-12-31T23:59:59Z",
+      benefitAmount: 5000.0,
+      category: "Education"
+    },
+    {
+      title: "First-time Homebuyer Grant",
+      description: "Assistance for new homeowners",
+      eligibilityCriteriaJson: "{\"firstTime\": true}",
+      applicationDeadline: "2025-06-01T00:00:00Z",
+      benefitAmount: 15000.0,
+      category: "Housing"
+    },
+    {
+      title: "Small Business Loan",
+      description: "Low-interest loans for startups",
+      eligibilityCriteriaJson: "{\"revenueCap\": 100000}",
+      applicationDeadline: "2026-01-01T12:00:00Z",
+      benefitAmount: 25000.0,
+      category: "Business"
+    }
+  ])
+  eligibilityProfile_insertMany(data: [
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      dataPointsJson: "{\"field\": \"value\"}"
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      dataPointsJson: "{\"field\": \"value\"}"
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440002",
+      dataPointsJson: "{\"field\": \"value\"}"
+    }
+  ])
+  recommendation_insertMany(data: [
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      schemeId: "550e8400-e29b-41d4-a716-446655440003",
+      matchScore: 0.95,
+      reasoning: "High alignment with profile."
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      schemeId: "550e8400-e29b-41d4-a716-446655440004",
+      matchScore: 0.88,
+      reasoning: "Meets criteria."
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440002",
+      schemeId: "550e8400-e29b-41d4-a716-446655440005",
+      matchScore: 0.72,
+      reasoning: "Potential match."
+    }
+  ])
+  userBookmark_insertMany(data: [
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      schemeId: "550e8400-e29b-41d4-a716-446655440003",
+      status: "SAVED"
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      schemeId: "550e8400-e29b-41d4-a716-446655440004",
+      status: "APPLIED"
+    },
+    {
+      userId: "550e8400-e29b-41d4-a716-446655440002",
+      schemeId: "550e8400-e29b-41d4-a716-446655440005",
+      status: "SAVED"
+    }
+  ])
+}

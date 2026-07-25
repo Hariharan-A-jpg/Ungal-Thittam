@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "390484978586",
+    "project_id": "ungal-thittam",
+    "storage_bucket": "ungal-thittam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:390484978586:android:238c800ac528223592a823",
+        "android_client_info": {
+          "package_name": "com.tamilnadu.ungal_thittam"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "390484978586-imsvmnuirema5o4hv8gqag4e6bf14m3n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tamilnadu.ungal_thittam",
+            "certificate_hash": "2ca7cc6be9c4188adaaf8ac45e467166585bcfae"
+          }
+        },
+        {
+          "client_id": "390484978586-ppr6jov6f17qljv0feganst6mi69ij38.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLOQ2tMN6PNrNFGFA2HSCVn1xuEwR_C6g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "390484978586-ppr6jov6f17qljv0feganst6mi69ij38.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
